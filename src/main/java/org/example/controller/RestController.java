@@ -1,0 +1,23 @@
+package org.example.controller;
+
+import org.example.service.Service;
+import org.example.model.Package;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@org.springframework.web.bind.annotation.RestController
+
+public class RestController {
+    private final Service service;
+
+    public RestController(Service service) {
+        this.service = service;
+    }
+
+    @PostMapping("/createPackage")
+
+    public ResponseEntity<Package> createPackage(@RequestBody Package currentPackage){
+        return service.create(currentPackage);
+    }
+}
