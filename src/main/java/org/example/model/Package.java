@@ -25,6 +25,10 @@ public class Package {
         packages.add(currentPackage);
     }
 
+    public static void addPackages(List<Package> packages){
+        packages.addAll(packages);
+    }
+
     public int getWeight() {
         return weight;
     }

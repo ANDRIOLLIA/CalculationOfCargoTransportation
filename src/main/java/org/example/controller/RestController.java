@@ -6,6 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import java.util.List;
+
 @org.springframework.web.bind.annotation.RestController
 
 public class RestController {
@@ -16,8 +18,12 @@ public class RestController {
     }
 
     @PostMapping("/createPackage")
-
     public ResponseEntity<Package> createPackage(@RequestBody Package currentPackage){
         return service.create(currentPackage);
+    }
+
+    @PostMapping("/createPackages")
+    public ResponseEntity<List<Package>> createPackages(@RequestBody List<Package> packages){
+        return service.createPackages(packages);
     }
 }
