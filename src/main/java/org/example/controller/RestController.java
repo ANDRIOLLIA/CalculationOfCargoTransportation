@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @org.springframework.web.bind.annotation.RestController
 
@@ -25,5 +27,10 @@ public class RestController {
     @PostMapping("/createPackages")
     public ResponseEntity<List<Package>> createPackages(@RequestBody List<Package> packages){
         return service.createPackages(packages);
+    }
+
+    @PostMapping("/createOrder")
+    public ResponseEntity<Map<String, Object>> createOrder(@RequestBody Map<String, Object> request){
+        return service.createOrder(request);
     }
 }
