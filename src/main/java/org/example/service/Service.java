@@ -21,16 +21,20 @@ public class Service {
     }
 
     public ResponseEntity<Map<String, Object>> createOrder(Map<String, Object> request) {
-        List<Package> packages = (List<Package>) request.get("packages");
+        List<Map<String, Object>> listMaps = (List<Map<String, Object>>) request.get("packages");
+        List<Package> listPackages = Package.fromListMapsToListPackages(listMaps);
         String currencyName = (String) request.get("currencyName");
 
-        System.out.println("Коробки: " + packages);
+        System.out.println("Коробки: " + listMaps);
         System.out.println("Код валюты: " + currencyName);
 
-        for (int i = 0; i < packages.size(); i++) {
-            System.out.println("Текущая коробка: " + packages.get(i));
+        double totalPriceWeight = 0;
+        for (Package currentPackage : listPackages){
+            totalPriceWeight += currentPackage.getWeight() * Package.priceOneGram;
+            System.out.println("Текущая коробка: " + currentPackage);
         }
-
+        totalPriceWeight = (int) (totalPriceWeight * 1000) / 1000.0;
+        System.out.println("Общая стоимость заказа по весу: " + (int) totalPriceWeight);
         return new ResponseEntity<>(request, HttpStatus.OK);
     }
 }

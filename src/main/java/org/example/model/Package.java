@@ -2,6 +2,7 @@ package org.example.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 public class Package {
     private  int weight;
@@ -65,6 +66,21 @@ public class Package {
         return packages;
     }
 
+    public static List<Package> fromListMapsToListPackages(List<Map<String, Object>> listMaps){
+        List<Package> listPackage = new ArrayList<>();
+        //TODO преобразование
+        for (Map<String, Object> currentMap : listMaps){
+            int weight = (int) currentMap.get("weight");
+            int length = (int) currentMap.get("length");
+            int width = (int) currentMap.get("width");
+            int height = (int) currentMap.get("height");
+            Package currentPackage = new Package(weight, length, width, height);
+            listPackage.add(currentPackage);
+        }
+
+        return listPackage;
+    }
+
     @Override
     public String toString() {
         return "Package{" +
@@ -75,3 +91,5 @@ public class Package {
                 '}';
     }
 }
+//негiр прiнц твою мать
+//новi альбiм наiнмаеса каl ангiл
