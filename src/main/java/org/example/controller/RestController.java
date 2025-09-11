@@ -1,5 +1,6 @@
 package org.example.controller;
 
+import org.example.model.ResponseCreateCenter;
 import org.example.service.Service;
 import org.example.model.Package;
 import org.springframework.http.ResponseEntity;
@@ -30,7 +31,7 @@ public class RestController {
     }
 
     @PostMapping("/createOrder")
-    public ResponseEntity<Map<String, Object>> createOrder(@RequestBody Map<String, Object> request){
+    public ResponseEntity<ResponseCreateCenter> createOrder(@RequestBody Map<String, Object> request){
         return service.createOrder(request);
     }
 }

@@ -1,6 +1,7 @@
 package org.example.service;
 
 import org.example.model.Package;
+import org.example.model.ResponseCreateCenter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
@@ -20,7 +21,7 @@ public class Service {
         return new ResponseEntity<> (packages, HttpStatus.OK);
     }
 
-    public ResponseEntity<Map<String, Object>> createOrder(Map<String, Object> request) {
+    public ResponseEntity<ResponseCreateCenter> createOrder(Map<String, Object> request) {
         List<Map<String, Object>> listMaps = (List<Map<String, Object>>) request.get("packages");
         List<Package> listPackages = Package.fromListMapsToListPackages(listMaps);
         String currencyName = (String) request.get("currencyName");
@@ -29,12 +30,20 @@ public class Service {
         System.out.println("Код валюты: " + currencyName);
 
         double totalPriceWeight = 0;
+        double totalPriceMeter = 0;
+        double totalPriceSizes = 0;
         for (Package currentPackage : listPackages){
             totalPriceWeight += currentPackage.getWeight() * Package.priceOneGram;
+            totalPriceMeter += currentPackage.getLength() * currentPackage.getWidth() * Package.priceOneMetre;
+            totalPriceSizes+=(currentPackage.getHeight() * currentPackage.getLength() * currentPackage.getWeight() * Package.priceOneMetre);
             System.out.println("Текущая коробка: " + currentPackage);
         }
-        totalPriceWeight = (int) (totalPriceWeight * 1000) / 1000.0;
+        totalPriceWeight = (int) (totalPriceWeight * 1000);
         System.out.println("Общая стоимость заказа по весу: " + (int) totalPriceWeight);
-        return new ResponseEntity<>(request, HttpStatus.OK);
+        System.out.println("Общая стоимость заказа по метру: " + (int) totalPriceMeter);
+
+        double totalPrice = totalPriceWeight > totalPriceSizes ? totalPriceWeight : totalPriceSizes;
+        ResponseCreateCenter responseCreateCenter = new ResponseCreateCenter(totalPrice, currencyName);
+        return new ResponseEntity<>(responseCreateCenter, HttpStatus.OK);
     }
 }
