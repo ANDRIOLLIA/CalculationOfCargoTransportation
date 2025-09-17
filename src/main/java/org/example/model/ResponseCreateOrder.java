@@ -1,13 +1,14 @@
 package org.example.model;
 
-public class ResponseCreateCenter {
+public class ResponseCreateOrder {
     private double totalPrice;
     private double minPrice;
     private String nameCurrency;
 
-    public ResponseCreateCenter(){};
+    public ResponseCreateOrder() {
+    }
 
-    public ResponseCreateCenter(double totalPrice, String nameCurrency) {
+    public ResponseCreateOrder(double totalPrice, String nameCurrency) {
         this.totalPrice = totalPrice;
 
         this.nameCurrency = nameCurrency;
