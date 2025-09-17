@@ -3,23 +3,13 @@ package org.example.model;
 import java.util.Map;
 
 public class Departure {
-
-    private double longitude;
     private double latitude;
+    private double longitude;
 
-    public Departure() {
-    }
+    public Departure() {};
 
-    public Departure(double longitude, double latitude) {
-        this.longitude = longitude;
+    public Departure(double latitude, double longitude) {
         this.latitude = latitude;
-    }
-
-    public double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(double longitude) {
         this.longitude = longitude;
     }
 
@@ -29,6 +19,14 @@ public class Departure {
 
     public void setLatitude(double latitude) {
         this.latitude = latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(double longitude) {
+        this.longitude = longitude;
     }
 
     public static Departure fromMapToDeparture(Map<String, Object> mapDeparture) {
@@ -41,8 +39,8 @@ public class Departure {
     @Override
     public String toString() {
         return "Departure{" +
-                "longitude=" + longitude +
-                ", latitude=" + latitude +
+                "latitude=" + latitude +
+                ", longitude=" + longitude +
                 '}';
     }
 }

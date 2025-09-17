@@ -1,5 +1,6 @@
 package org.example.service;
 
+import org.example.model.Departure;
 import org.example.model.Destination;
 import org.example.model.Package;
 import org.example.model.ResponseCreateOrder;
@@ -13,10 +14,8 @@ import java.util.Map;
 public class Service {
     public ResponseEntity<Package> create(Package currentPackage) {
         Package.addPackage(currentPackage);
-        System.out.println("Сохранение Package - " + currentPackage);
         return new ResponseEntity<>(currentPackage, HttpStatus.OK);
     }
-
     public ResponseEntity<List<Package>> createPackages(List<Package> packages) {
         Package.addPackages(packages);
         return new ResponseEntity<>(packages, HttpStatus.OK);
@@ -46,6 +45,7 @@ public class Service {
         return distance;
     }
 
+    //TODO получение и вывод map
     public ResponseEntity<ResponseCreateOrder> createOrder(Map<String, Object> request) {
         List<Map<String, Object>> listMaps = (List<Map<String, Object>>) request.get("packages");
         List<Package> listPackages = Package.fromListMapsToListPackages(listMaps);
@@ -54,25 +54,34 @@ public class Service {
 
         Map<String, Object> mapDestination = (Map<String, Object>) request.get("destination");
         Destination destination = Destination.fromMapToDestination(mapDestination);
+
         Map<String, Object> mapDeparture = (Map<String, Object>) request.get("departure");
+        Departure departure = Departure.fromMapToDeparture(mapDeparture);
 
         System.out.println("Коробки: " + listMaps);
         System.out.println("Код валюты: " + currencyName);
         System.out.println("Координаты Сочи: " + destination);
-        System.out.println("Координаты Москвы: " + mapDeparture);
+        System.out.println("Координаты Москвы: " + departure);
 
         double totalPriceWeight = 0;
-        double totalPriceSize = 0;
-
-        for (Package currentPackage : listPackages) {
+        double totalPriceSizes = 0;
+        for (int i = 0; i < listPackages.size(); i++) {
+            Package currentPackage = listPackages.get(i);
             totalPriceWeight += currentPackage.getWeight() * Package.priceOneGram;
-            totalPriceSize += currentPackage.getLength() * currentPackage.getWidth() * currentPackage.getHeight() * Package.priceOneMetre;
-            System.out.println("Текущаякоробка:" + currentPackage);
+            totalPriceSizes +=
+                    (currentPackage.getHeight() * currentPackage.getLength() * currentPackage.getWidth())
+                            * Package.priceOneMetre;
+            System.out.println("Текущая коробка: " + currentPackage);
         }
-
         totalPriceWeight = (int) (totalPriceWeight * 1000);
-        double totalPrice = totalPriceWeight > totalPriceSize ? totalPriceWeight : totalPriceSize;
 
+        double distance = calculateHaversineDistance(
+                destination.getLatitude(), destination.getLongitude(), departure.getLatitude(), departure.getLongitude());
+        System.out.println("Расстояние в км от Сочи до Москвы: " + distance);
+
+        //TODO каждые 450 км необходимо считать цену всего груза
+        double totalPrice = totalPriceWeight > totalPriceSizes ? totalPriceWeight : totalPriceSizes;
+        totalPrice *= distance % 450 == 0 ? distance / 450 : distance / 450 + 1;
         System.out.println("Общая стоимость заказа: " + (int) totalPrice + " руб.");
 
         ResponseCreateOrder responseCreateOrder = new ResponseCreateOrder(totalPrice, currencyName);

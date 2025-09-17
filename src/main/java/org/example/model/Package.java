@@ -5,28 +5,28 @@ import java.util.List;
 import java.util.Map;
 
 public class Package {
-    private  int weight;
-    private  int width;
+    private int weight;
     private int length;
+    private int width;
     private int height;
     private static List<Package> packages = new ArrayList<>();
     public final static double priceOneGram = 0.1;
     public final static double priceOneMetre = 10_000;
 
-    public Package(){};
+    public Package() {};
 
-    public Package(int weight, int width, int length, int height) {
+    public Package(int weight, int length, int width, int height) {
         this.weight = weight;
-        this.width = width;
         this.length = length;
+        this.width = width;
         this.height = height;
     }
 
-    public static void addPackage(Package currentPackage){
+    public static void addPackage(Package currentPackage) {
         packages.add(currentPackage);
     }
 
-    public static void addPackages(List<Package> packages){
+    public static void addPackages(List<Package> packages) {
         packages.addAll(packages);
     }
 
@@ -38,20 +38,20 @@ public class Package {
         this.weight = weight;
     }
 
-    public int getWidth() {
-        return width;
-    }
-
-    public void setWidth(int width) {
-        this.width = width;
-    }
-
     public int getLength() {
         return length;
     }
 
     public void setLength(int length) {
         this.length = length;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
     }
 
     public int getHeight() {
@@ -66,10 +66,10 @@ public class Package {
         return packages;
     }
 
-    public static List<Package> fromListMapsToListPackages(List<Map<String, Object>> listMaps){
+    public static List<Package> fromListMapsToListPackages(List<Map<String, Object>> listMaps) {
         List<Package> listPackage = new ArrayList<>();
         //TODO преобразование
-        for (Map<String, Object> currentMap : listMaps){
+        for (Map<String, Object> currentMap : listMaps) {
             int weight = (int) currentMap.get("weight");
             int length = (int) currentMap.get("length");
             int width = (int) currentMap.get("width");
@@ -85,11 +85,9 @@ public class Package {
     public String toString() {
         return "Package{" +
                 "weight=" + weight +
-                ", width=" + width +
                 ", length=" + length +
+                ", width=" + width +
                 ", height=" + height +
                 '}';
     }
 }
-//негiр прiнц твою мать
-//новi альбiм наiнмаеса каl ангiл

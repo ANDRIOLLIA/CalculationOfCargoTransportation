@@ -2,15 +2,13 @@ package org.example.model;
 
 public class ResponseCreateOrder {
     private double totalPrice;
-    private double minPrice;
+    private double minPrice = 5000;
     private String nameCurrency;
 
-    public ResponseCreateOrder() {
-    }
+    public ResponseCreateOrder() {};
 
     public ResponseCreateOrder(double totalPrice, String nameCurrency) {
         this.totalPrice = totalPrice;
-
         this.nameCurrency = nameCurrency;
     }
 
@@ -36,5 +34,14 @@ public class ResponseCreateOrder {
 
     public void setNameCurrency(String nameCurrency) {
         this.nameCurrency = nameCurrency;
+    }
+
+    @Override
+    public String toString() {
+        return "ResponseCreateOrder{" +
+                "totalPrice=" + totalPrice +
+                ", minPrice=" + minPrice +
+                ", nameCurrency='" + nameCurrency + '\'' +
+                '}';
     }
 }
